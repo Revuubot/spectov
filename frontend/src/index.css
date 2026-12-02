@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ct-paper: rgb(242 235 221);
+  --ct-card: rgb(251 247 238);
+  --ct-ink: rgb(22 19 15);
+  --ct-orange: rgb(255 90 31);
+  --ct-cobalt: rgb(31 79 255);
+  --ct-mustard: rgb(232 185 35);
+  --ct-brick: rgb(200 50 30);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ct-paper);
+    color: var(--ct-ink);
+    min-height: 100%;
+    /* Subtle inline SVG paper-grain texture — zero external requests, zero gradients */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ct-orange);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--ct-paper);
+    border-left: 2px solid var(--ct-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--ct-ink);
+    border: 2px solid var(--ct-paper);
+  }
+}
+
+/* Override React Flow defaults so no generic soft shadows or gray borders leak through */
+.react-flow__node {
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.react-flow__controls {
+  box-shadow: var(--ct-shadow-hard) !important;
+  border: 2px solid var(--ct-ink) !important;
+  background: var(--ct-card) !important;
+}
+
+.react-flow__controls-button {
+  background: var(--ct-card) !important;
+  border-bottom: 2px solid var(--ct-ink) !important;
+  fill: var(--ct-ink) !important;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+/* Masking tape strip */
+.masking-tape {
+  background-color: var(--ct-mustard);
+  border: 2px solid var(--ct-ink);
+  box-shadow: var(--ct-shadow-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

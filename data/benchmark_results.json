@@ -1,0 +1,323 @@
+{
+  "generated_at": "2026-12-02T12:01:38.824611+00:00",
+  "protocol": {
+    "domains_evaluated": 4,
+    "seeds": [
+      42,
+      108,
+      256
+    ],
+    "total_episodes": 12,
+    "ticks_per_episode": 360,
+    "counterfactual_horizon": 20,
+    "safe_risk_threshold": 0.2,
+    "total_benchmark_runtime_sec": 52.79
+  },
+  "overall_comparison": [
+    {
+      "method": "CausalTwin (II-DYNOTEARS + MinDo)",
+      "edge_precision": 0.912,
+      "edge_recall": 0.89,
+      "structural_f1": 0.894,
+      "shd": 2.5,
+      "ace_mae": 0.0505,
+      "pre_intervention_risk_pct": 83.7,
+      "oracle_post_risk_pct": 14.8,
+      "oracle_risk_reduction_pct": 68.9,
+      "stabilization_success_pct": 91.7,
+      "catastrophic_backfire_pct": 0.0,
+      "mean_intervention_cost": 0.495,
+      "mean_latency_ms": 2568.1
+    },
+    {
+      "method": "GBDT-SHAP (Associative ML)",
+      "edge_precision": 0.298,
+      "edge_recall": 0.163,
+      "structural_f1": 0.211,
+      "shd": 15.0,
+      "ace_mae": 0.0845,
+      "pre_intervention_risk_pct": 83.7,
+      "oracle_post_risk_pct": 83.8,
+      "oracle_risk_reduction_pct": -0.1,
+      "stabilization_success_pct": 0.0,
+      "catastrophic_backfire_pct": 0.0,
+      "mean_intervention_cost": 0.246,
+      "mean_latency_ms": 192.4
+    },
+    {
+      "method": "GBDT-SHAP (Actuators-Only)",
+      "edge_precision": 0.298,
+      "edge_recall": 0.163,
+      "structural_f1": 0.211,
+      "shd": 15.0,
+      "ace_mae": 0.0845,
+      "pre_intervention_risk_pct": 83.7,
+      "oracle_post_risk_pct": 47.6,
+      "oracle_risk_reduction_pct": 36.1,
+      "stabilization_success_pct": 8.3,
+      "catastrophic_backfire_pct": 0.0,
+      "mean_intervention_cost": 0.23,
+      "mean_latency_ms": 192.4
+    },
+    {
+      "method": "VAR-Granger (Lag-Only Linear)",
+      "edge_precision": 0.544,
+      "edge_recall": 0.618,
+      "structural_f1": 0.564,
+      "shd": 11.0,
+      "ace_mae": 0.1221,
+      "pre_intervention_risk_pct": 83.7,
+      "oracle_post_risk_pct": 54.3,
+      "oracle_risk_reduction_pct": 29.5,
+      "stabilization_success_pct": 33.3,
+      "catastrophic_backfire_pct": 16.7,
+      "mean_intervention_cost": 0.275,
+      "mean_latency_ms": 69.7
+    },
+    {
+      "method": "PC-Obs (Static Observational DAG)",
+      "edge_precision": 0.371,
+      "edge_recall": 0.383,
+      "structural_f1": 0.374,
+      "shd": 12.58,
+      "ace_mae": 0.0889,
+      "pre_intervention_risk_pct": 83.7,
+      "oracle_post_risk_pct": 50.2,
+      "oracle_risk_reduction_pct": 33.6,
+      "stabilization_success_pct": 41.7,
+      "catastrophic_backfire_pct": 16.7,
+      "mean_intervention_cost": 0.301,
+      "mean_latency_ms": 57.4
+    }
+  ],
+  "per_domain_breakdown": [
+    {
+      "scenario_id": "plasma-etch-chamber",
+      "name": "300mm RF Plasma Etch Chamber",
+      "domain": "Semiconductor Manufacturing",
+      "results": [
+        {
+          "method": "CausalTwin (II-DYNOTEARS + MinDo)",
+          "structural_f1": 0.901,
+          "shd": 2.67,
+          "ace_mae": 0.0405,
+          "pre_intervention_risk": 0.8643,
+          "oracle_post_risk": 0.1602,
+          "stabilization_rate_pct": 100.0,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "GBDT-SHAP (Associative ML)",
+          "structural_f1": 0.2,
+          "shd": 16.0,
+          "ace_mae": 0.0615,
+          "pre_intervention_risk": 0.8643,
+          "oracle_post_risk": 0.8628,
+          "stabilization_rate_pct": 0.0,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "GBDT-SHAP (Actuators-Only)",
+          "structural_f1": 0.2,
+          "shd": 16.0,
+          "ace_mae": 0.0615,
+          "pre_intervention_risk": 0.8643,
+          "oracle_post_risk": 0.4344,
+          "stabilization_rate_pct": 0.0,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "VAR-Granger (Lag-Only Linear)",
+          "structural_f1": 0.729,
+          "shd": 6.0,
+          "ace_mae": 0.1067,
+          "pre_intervention_risk": 0.8643,
+          "oracle_post_risk": 0.8987,
+          "stabilization_rate_pct": 0.0,
+          "backfire_rate_pct": 33.3
+        },
+        {
+          "method": "PC-Obs (Static Observational DAG)",
+          "structural_f1": 0.298,
+          "shd": 14.33,
+          "ace_mae": 0.0752,
+          "pre_intervention_risk": 0.8643,
+          "oracle_post_risk": 0.6642,
+          "stabilization_rate_pct": 0.0,
+          "backfire_rate_pct": 33.3
+        }
+      ]
+    },
+    {
+      "scenario_id": "cloud-payment-cluster",
+      "name": "FinTech Kubernetes Payment Cluster",
+      "domain": "Cloud Infrastructure & SRE",
+      "results": [
+        {
+          "method": "CausalTwin (II-DYNOTEARS + MinDo)",
+          "structural_f1": 0.808,
+          "shd": 4.0,
+          "ace_mae": 0.1312,
+          "pre_intervention_risk": 0.8112,
+          "oracle_post_risk": 0.219,
+          "stabilization_rate_pct": 66.7,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "GBDT-SHAP (Associative ML)",
+          "structural_f1": 0.222,
+          "shd": 14.0,
+          "ace_mae": 0.1565,
+          "pre_intervention_risk": 0.8112,
+          "oracle_post_risk": 0.8116,
+          "stabilization_rate_pct": 0.0,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "GBDT-SHAP (Actuators-Only)",
+          "structural_f1": 0.222,
+          "shd": 14.0,
+          "ace_mae": 0.1565,
+          "pre_intervention_risk": 0.8112,
+          "oracle_post_risk": 0.2146,
+          "stabilization_rate_pct": 33.3,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "VAR-Granger (Lag-Only Linear)",
+          "structural_f1": 0.372,
+          "shd": 14.33,
+          "ace_mae": 0.1546,
+          "pre_intervention_risk": 0.8112,
+          "oracle_post_risk": 0.4079,
+          "stabilization_rate_pct": 33.3,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "PC-Obs (Static Observational DAG)",
+          "structural_f1": 0.328,
+          "shd": 11.67,
+          "ace_mae": 0.1573,
+          "pre_intervention_risk": 0.8112,
+          "oracle_post_risk": 0.821,
+          "stabilization_rate_pct": 0.0,
+          "backfire_rate_pct": 33.3
+        }
+      ]
+    },
+    {
+      "scenario_id": "grid-bess-thermal",
+      "name": "100MWh Grid Battery Storage (BESS)",
+      "domain": "Clean Energy & Smart Grid",
+      "results": [
+        {
+          "method": "CausalTwin (II-DYNOTEARS + MinDo)",
+          "structural_f1": 0.881,
+          "shd": 3.0,
+          "ace_mae": 0.027,
+          "pre_intervention_risk": 0.6981,
+          "oracle_post_risk": 0.1356,
+          "stabilization_rate_pct": 100.0,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "GBDT-SHAP (Associative ML)",
+          "structural_f1": 0.21,
+          "shd": 15.0,
+          "ace_mae": 0.1124,
+          "pre_intervention_risk": 0.6981,
+          "oracle_post_risk": 0.702,
+          "stabilization_rate_pct": 0.0,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "GBDT-SHAP (Actuators-Only)",
+          "structural_f1": 0.21,
+          "shd": 15.0,
+          "ace_mae": 0.1124,
+          "pre_intervention_risk": 0.6981,
+          "oracle_post_risk": 0.3636,
+          "stabilization_rate_pct": 0.0,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "VAR-Granger (Lag-Only Linear)",
+          "structural_f1": 0.596,
+          "shd": 9.33,
+          "ace_mae": 0.1444,
+          "pre_intervention_risk": 0.6981,
+          "oracle_post_risk": 0.4891,
+          "stabilization_rate_pct": 33.3,
+          "backfire_rate_pct": 33.3
+        },
+        {
+          "method": "PC-Obs (Static Observational DAG)",
+          "structural_f1": 0.435,
+          "shd": 12.67,
+          "ace_mae": 0.1095,
+          "pre_intervention_risk": 0.6981,
+          "oracle_post_risk": 0.1188,
+          "stabilization_rate_pct": 100.0,
+          "backfire_rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "cnc-spindle-cell",
+      "name": "5-Axis Aerospace Titanium CNC Cell",
+      "domain": "Precision Industrial Robotics",
+      "results": [
+        {
+          "method": "CausalTwin (II-DYNOTEARS + MinDo)",
+          "structural_f1": 0.987,
+          "shd": 0.33,
+          "ace_mae": 0.0033,
+          "pre_intervention_risk": 0.9759,
+          "oracle_post_risk": 0.0768,
+          "stabilization_rate_pct": 100.0,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "GBDT-SHAP (Associative ML)",
+          "structural_f1": 0.21,
+          "shd": 15.0,
+          "ace_mae": 0.0075,
+          "pre_intervention_risk": 0.9759,
+          "oracle_post_risk": 0.9764,
+          "stabilization_rate_pct": 0.0,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "GBDT-SHAP (Actuators-Only)",
+          "structural_f1": 0.21,
+          "shd": 15.0,
+          "ace_mae": 0.0075,
+          "pre_intervention_risk": 0.9759,
+          "oracle_post_risk": 0.8914,
+          "stabilization_rate_pct": 0.0,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "VAR-Granger (Lag-Only Linear)",
+          "structural_f1": 0.56,
+          "shd": 14.33,
+          "ace_mae": 0.0826,
+          "pre_intervention_risk": 0.9759,
+          "oracle_post_risk": 0.3747,
+          "stabilization_rate_pct": 66.7,
+          "backfire_rate_pct": 0.0
+        },
+        {
+          "method": "PC-Obs (Static Observational DAG)",
+          "structural_f1": 0.436,
+          "shd": 11.67,
+          "ace_mae": 0.0135,
+          "pre_intervention_risk": 0.9759,
+          "oracle_post_risk": 0.403,
+          "stabilization_rate_pct": 66.7,
+          "backfire_rate_pct": 0.0
+        }
+      ]
+    }
+  ]
+}

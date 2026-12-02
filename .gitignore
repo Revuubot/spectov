@@ -1,0 +1,41 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+ENV/
+
+# Environment secrets (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+
+# Runtime SQLite databases (re-created automatically on startup)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Node / Vite / TypeScript / Playwright build & test artifacts
+node_modules/
+dist/
+frontend/dist/
+test-results/
+frontend/test-results/
+playwright-report/
+frontend/playwright-report/
+blob-report/
+playwright/.cache/
+*.tsbuildinfo
+.vite/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
