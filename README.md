@@ -1,16 +1,28 @@
-# CausalTwin — AI That Discovers Why a System Is Failing (`SNH-AI-01`)
+# CausalTwin — Counterfactual Structural Digital Twin
 
-**CausalTwin** is an end-to-end **Counterfactual Structural Digital Twin & Minimum-Intervention AI System** featuring **"THE INVESTIGATION BOARD"**—a tactile detective's case-board and analog plant control-desk interface. Rather than stopping at associative failure prediction ($P(\text{Failure} \mid X)$), CausalTwin continuously discovers directed dynamic causal structure from heterogeneous telemetry and event logs (`II-DYNOTEARS`), executes Judea Pearl's `do()`-calculus counterfactual simulations (`ANM-SCM`), and solves a sparse constrained optimization (`MinDo`) to recommend the **smallest safe intervention** that prevents failure.
+**CausalTwin** discovers *why* a dynamic system is failing and computes the smallest safe intervention that prevents it. Rather than stopping at associative failure prediction ($P(\text{Failure} \mid X)$), CausalTwin learns directed dynamic causal structure from multivariate telemetry and operational event logs (`II-DYNOTEARS`), runs Pearlian `do()`-calculus counterfactual rollouts (`ANM-SCM`), and solves a sparse constrained optimization (`MinDo`) surfaced through **The Investigation Board** UI.
 
 ---
 
-## One-Command Dev Start (Backend + Frontend)
+## Architecture Overview
 
-### Prerequisites
-- **Python 3.11+** (tested on Python 3.12)
-- **Node.js 18+** and **npm** (tested on Node v24.13)
+- **`backend/engine/`**
+  - `discovery.py` (`II-DYNOTEARS`): Continuous acyclic SVAR ($\text{tr}(e^{W_0 \circ W_0}) - d = 0$) + forward-backward Markov blanket refinement + event-anchored regime invariance (`ICP`) & control-theoretic excitation windows.
+  - `scm.py` (`ANM-SCM`): 15-member bootstrap ensemble of Generalized Additive Nonlinear Ridge structural equations (`<15 ms` compiled NumPy `do()` rollouts with 90% confidence intervals).
+  - `optimizer.py` (`MinDo`): Sparse ($\ell_1 + \ell_0$) chance-constrained actuator search + symptom decoy and feedback-backfire trap detection.
+  - `baselines.py`: Head-to-head `GBDT-SHAP`, `VAR-Granger`, and `PC-Observational` baselines.
+- **`backend/scenarios/twins.py`**: Four nonlinear dynamical Digital Twins (*300mm RF Plasma Etch*, *FinTech K8s Payment Cluster*, *100MWh Grid BESS*, *5-Axis Aerospace CNC*) + custom CSV ingestion.
+- **`backend/main.py` & `database.py`**: Async FastAPI REST API (`/api/v1`) + SQLite audit persistence.
+- **`frontend/`**: React 18 + TypeScript + Vite + `@xyflow/react` + Framer Motion + Zustand + TanStack Query across three Investigation Board workspaces:
+  1. **`[1] THE FLOOR`** — Dynamic SVG plant schematic, signal gauges, Failure Probability Dial, rotary detent knobs, and Sensor Sabotage Bench.
+  2. **`[2] THE BOARD`** — Pinned index-card causal corkboard, 3D-flipping confounder card, lag-ordered `/whatif` ripple (`p50 = 107 ms`), regime scrubber, and ground-truth peel-back overlay.
+  3. **`[3] SCOREBOARD`** — Replayable `"Pick Your Fix"` 3-way true-simulator challenge, hatched SVG benchmark charts (`0.894` F1, `91.7%` stabilization, `0.0%` backfire), and report downloads.
 
-### Install Once
+---
+
+## Quickstart
+
+### Install Dependencies
 ```powershell
 Copy-Item .env.example .env -ErrorAction SilentlyContinue
 pip install -r requirements.txt
@@ -19,48 +31,24 @@ npm install
 cd ..
 ```
 
-### Launch Everything with One Command
+### Run Dev Stack (One Command)
 ```powershell
 .\start-dev.ps1
 ```
-- **Investigation Board UI:** `http://localhost:5173`
-- **FastAPI Backend & Docs:** `http://127.0.0.1:8000/docs`
+- **UI:** `http://localhost:5173`
+- **API & Docs:** `http://127.0.0.1:8000/docs`
 
-*(Or start in two separate terminals: `python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000` and `cd frontend && npm run dev`.)*
-
----
-
-## Production Build & Automated Testing
-
+### Tests & Production Build
 ```powershell
-# Backend unit, mathematical property & FastAPI integration tests
+# Backend & engine tests + reproducible benchmark
 python -m pytest tests/ -v
+python scripts/run_benchmark.py
 
-# Frontend TypeScript check, ESLint, Vitest unit tests & production bundle
+# Frontend checks, unit tests, production build & Playwright E2E
 cd frontend
 npm run typecheck
 npm run lint
 npm test
 npm run build
-npm run preview   # Serves production build on http://localhost:4173
-
-# End-to-end Playwright suite (with backend & frontend running)
 npm run test:e2e
 ```
-
----
-
-## Three Investigation Screens
-
-1. **`[1] THE FLOOR`:** Dynamic SVG plant piping schematic built from backend nodes, live signal gauges with play/pause/scrub transport, spring-physics Failure Probability Dial (hatched arc = 90% CI; `"CAN'T TELL"` on abstain), physical rotary detent knobs, and a **Sensor Sabotage Bench** (`KILL` / `+NOISE`) that re-runs backend discovery to show before/after confidence shifts.
-2. **`[2] THE BOARD`:** Corkboard of pinned index-card nodes (`@xyflow/react`) connected by solid cobalt (`CAUSAL`), dashed brick (`CORRELATED ONLY`), and dash-dot mustard (`UNRESOLVED`) strings; 3D-flipping `"???"` hidden confounder card; lag-ordered **Grab-a-Knob Ripple** (`p50 = 107 ms` `/whatif` RTT); bottom **Regime Time Scrubber**; **`Peel Back to Truth [T]`** overlay; Investigator Recommendation sticky note; and Dossier Side Drawer.
-3. **`[3] SCOREBOARD`:** Replayable **"Pick Your Fix"** 3-way true-simulator challenge (User vs. `GBDT-SHAP` Baseline vs. `CausalTwin`), hand-rolled hatched SVG benchmark & robustness charts across 12 crisis episodes (`0.894` Structural F1, `91.7%` crisis stabilization, `0.0%` backfire), and JSON/Markdown report downloads.
-
----
-
-## Key Documentation
-- [`FRONTEND_NOTES.md`](file:///c:/Users/91966/spectov/FRONTEND_NOTES.md) — UI architecture, token system, measured `/whatif` latency, and limitations.
-- [`DEMO_SCRIPT.md`](file:///c:/Users/91966/spectov/DEMO_SCRIPT.md) — 3-minute live walkthrough matching The Investigation Board UI.
-- [`ARCHITECTURE.md`](file:///c:/Users/91966/spectov/ARCHITECTURE.md) — Mathematical & backend system architecture.
-- [`BENCHMARK_REPORT.md`](file:///c:/Users/91966/spectov/BENCHMARK_REPORT.md) — Reproducible 12-episode oracle evaluation report.
-- [`PROJECT_SELECTION.md`](file:///c:/Users/91966/spectov/PROJECT_SELECTION.md) · [`PITCH.md`](file:///c:/Users/91966/spectov/PITCH.md) · [`JUDGE_QA.md`](file:///c:/Users/91966/spectov/JUDGE_QA.md).

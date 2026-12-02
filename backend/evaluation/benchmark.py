@@ -32,7 +32,7 @@ from backend.scenarios.twins import (
 )
 
 BENCHMARK_JSON_PATH = ROOT_DIR / "data" / "benchmark_results.json"
-BENCHMARK_MD_PATH = ROOT_DIR / "BENCHMARK_REPORT.md"
+BENCHMARK_MD_PATH = ROOT_DIR / "data" / "benchmark_report.md"
 
 
 def compute_graph_metrics(
